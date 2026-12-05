@@ -101,7 +101,7 @@ struct AccentOption {
 enum Palette {
     static let accents: [AccentOption] = [
         AccentOption(name: "Синий", hex: 0x007AFF),
-        AccentOption(name: "Фиолетовый", hex: 0x AF52DE),
+        AccentOption(name: "Фиолетовый", hex: 0xAF52DE),
         AccentOption(name: "Розовый", hex: 0xFF2D55),
         AccentOption(name: "Красный", hex: 0xFF3B30),
         AccentOption(name: "Оранжевый", hex: 0xFF9500),
