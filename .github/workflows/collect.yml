@@ -1,0 +1,39 @@
+name: Collect code
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'source/**'
+      - '.github/workflows/collect.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect all code into one file
+        run: |
+          cd source
+          {
+            for f in pubspec.yaml android/app/src/main/AndroidManifest.xml $(find lib -name '*.dart' | sort); do
+              [ -f "$f" ] || continue
+              echo "===== FILE: $f ====="
+              cat "$f"
+              echo
+            done
+            echo "===== ASSETS ====="
+            find assets -type f 2>/dev/null
+          } > ../ALL_CODE.txt
+
+      - name: Save
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add ALL_CODE.txt
+          git commit -m "Collect code" || exit 0
+          git push
